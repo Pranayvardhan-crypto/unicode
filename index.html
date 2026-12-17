@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>UNICODE — Code · Learn · Build</title>
+<style>
+:root{--bg:#0b1020;--panel:#111a2e;--panel2:#0d1527;--text:#eaf0ff;--muted:#93a1bd;--line:#26334e;--accent:#829cff;--good:#45d6a0;--bad:#ff7185}
+[data-theme=light]{--bg:#f3f6fc;--panel:#fff;--panel2:#f7f9fd;--text:#182238;--muted:#65728b;--line:#dce3ef;--accent:#365fe8;--good:#118b65;--bad:#d83f59}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,Arial,sans-serif}.app{max-width:1500px;margin:auto;padding:14px}.top,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.top{padding:5px 0 17px}.brand{display:flex;align-items:center;gap:11px}.logo{background:linear-gradient(130deg,#7897ff,#a084ff);color:#fff;border-radius:13px;padding:9px 15px;font-size:21px;font-weight:900}.brand h1{margin:0;letter-spacing:2px}.brand small{color:var(--muted);font-size:9px;letter-spacing:1.5px}.btn,select,input{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 12px}.btn{cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.primary{background:linear-gradient(120deg,#7897ff,#9b83ff);border:0;color:#fff;font-weight:700}.danger{color:var(--bad)}.hero{margin:5px 0 17px}.hero h2{font-size:clamp(24px,4vw,34px);margin:0}.muted{color:var(--muted)}.layout{display:grid;grid-template-columns:205px 1fr;gap:13px}.panel,.sidebar{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.sidebar{padding:10px;height:max-content;position:sticky;top:8px}.nav{display:block;width:100%;text-align:left;background:none;border:0;color:var(--muted);padding:11px;border-radius:8px;cursor:pointer}.nav.active,.nav:hover{background:var(--panel2);color:var(--text)}.page{display:none}.page.active{display:block}.head{padding:13px;border-bottom:1px solid var(--line)}.body{padding:13px}.grid{display:grid;grid-template-columns:1.5fr .8fr;gap:13px}.stack{display:grid;gap:13px}textarea{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;font:13px/1.6 ui-monospace,monospace;resize:vertical}textarea:focus,select:focus,input:focus{outline:2px solid #7897ff66}.code{min-height:350px}.stdin{min-height:75px}.label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:10px 0 6px}.output{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:12px;min-height:155px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace}.note{padding:13px;color:var(--muted);font-size:12px}.status{font-size:11px;color:var(--muted)}.good{color:var(--good)}.bad{color:var(--bad)}.chat{display:grid;grid-template-columns:205px 1fr;min-height:600px}.history{padding:11px;border-right:1px solid var(--line);font-size:12px;max-height:650px;overflow:auto}.history button{display:block;width:100%;text-align:left;margin:7px 0;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:9px;border-radius:8px;cursor:pointer;overflow:hidden;text-overflow:ellipsis}.chatmain{display:flex;flex-direction:column;min-width:0}.messages{padding:15px;display:flex;flex-direction:column;gap:10px;flex:1;overflow:auto;min-height:380px;max-height:620px}
+.bubble.assistant{white-space:normal}
+.bubble .md-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble .md-code-wrap{margin:10px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);max-width:100%}
+.bubble .md-code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;background:var(--panel);border-bottom:1px solid var(--line);color:var(--muted);font-size:11px}
+.bubble .md-copy{padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--text);font-size:11px;cursor:pointer}
+.bubble pre{margin:0;padding:12px;overflow-x:auto;white-space:pre;max-width:100%;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--text)}
+.bubble code.inline-code{padding:2px 5px;border-radius:5px;background:var(--bg);font:0.92em ui-monospace,monospace}
+.bubble{padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);white-space:pre-wrap;overflow-wrap:anywhere;max-width:92%}.bubble.user{align-self:flex-end}.bubble.assistant{align-self:flex-start}.bubble img{max-width:100%;max-height:220px;border-radius:8px;display:block;margin-top:7px}.composer{padding:12px;border-top:1px solid var(--line)}.composer textarea{min-height:76px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.tile p{color:var(--muted);font-size:12px}.foot{text-align:center;color:var(--muted);font-size:11px;padding:18px}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.settings-grid label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.settings-grid input{width:100%}.thumb{max-width:100%;max-height:150px;border-radius:9px;margin-top:8px}.pill{font-size:10px;border:1px solid var(--line);border-radius:20px;padding:3px 8px;color:var(--muted)}.chat-actions{display:flex;gap:6px;flex-wrap:wrap}.small{font-size:11px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto}.nav{white-space:nowrap;width:auto}.grid{grid-template-columns:1fr}}@media(max-width:560px){.app{padding:9px}.chat{grid-template-columns:1fr}.history{border-right:0;border-bottom:1px solid var(--line);max-height:150px}.cards{grid-template-columns:1fr 1fr}.code{min-height:280px}.settings-grid{grid-template-columns:1fr}.messages{min-height:300px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">U</div><div><h1>UNICODE</h1><small>CODE · LEARN · BUILD</small></div></div>
+ <div><button class="btn" id="theme">☼ Theme</button> <button class="btn" id="export">↓ Export code</button></div>
+</header>
+<div class="hero"><h2>One workspace. Every idea.</h2><div class="muted">Write, run, understand and grow your programming skills.</div></div>
+<div class="layout">
+<aside class="sidebar">
+ <button class="nav active" data-page="ide">⌘ Code Editor</button>
+ <button class="nav" data-page="ai">✧ UNICODE AI</button>
+ <button class="nav" data-page="convert">⇄ Code Converter</button>
+ <button class="nav" data-page="learn">▤ Learn</button>
+ <button class="nav" data-page="projects">▣ My Projects</button>
+ <button class="nav" data-page="settings">⚙ Settings</button>
+ <button class="nav" data-page="about">ⓘ About</button>
+</aside>
+<main>
+<section class="page active" id="ide">
+ <div class="grid">
+  <div class="panel"><div class="head"><b>Code Editor</b><select id="lang"><option value="c">C</option><option value="cpp">C++</option><option value="java">Java</option><option value="python">Python</option><option value="javascript">JavaScript</option><option value="csharp">C#</option><option value="go">Go</option><option value="rust">Rust</option><option value="php">PHP</option><option value="ruby">Ruby</option></select></div>
+   <div class="body"><div class="label"><span id="filename">main.c</span><span id="lines">1 line</span></div><textarea class="code" id="code" spellcheck="false"></textarea>
+   <div class="label"><span>Standard Input (stdin)</span><span>Enter inputs before running</span></div><textarea class="stdin" id="stdin" placeholder="One input per line..."></textarea>
+   <div class="row" style="margin-top:9px"><div><button class="btn" id="save">▣ Save locally</button> <button class="btn" id="copy">Copy</button></div><button class="btn primary" id="run">▶ Run code</button></div></div>
+  </div>
+  <div class="stack"><div class="panel"><div class="head"><b>Output Console</b><span class="status" id="status">Ready</span></div><div class="body"><pre class="output" id="output">Choose a language, write code and tap Run code.</pre><div class="muted small" id="metrics"></div></div></div>
+   <div class="panel note"><b style="color:var(--text)">Compiler</b><p>Uses the public Judge0 community compiler for C, C++, Java, Python, JavaScript, C#, Go, Rust, PHP and Ruby. Availability and limits are controlled by the provider.</p></div>
+  </div>
+ </div>
+</section>
+<section class="page" id="ai">
+ <div class="panel"><div class="head"><b>✧ UNICODE AI Agent</b><div class="chat-actions"><span class="pill" id="aiState">API key not configured</span><button class="btn" id="newchat">＋ New chat</button></div></div>
+  <div class="chat">
+   <aside class="history"><b>RECENT CHATS</b><div id="historyList"></div><p class="muted small">Chats are saved in this browser on this device.</p></aside>
+   <div class="chatmain"><div class="messages" id="messages"><div class="bubble assistant">Welcome to UNICODE AI. Add your API key in Settings, then ask in Telugu or English.</div></div>
+    <div class="composer"><textarea id="prompt" placeholder="Ask anything in Telugu or English..."></textarea>
+     <div class="row" style="margin-top:8px;justify-content:flex-start">
+      <label class="btn" for="image">＋ Upload image</label><input type="file" id="image" accept="image/*" hidden>
+      <label class="btn" for="camera">◎ Take photo</label><input type="file" id="camera" accept="image/*" capture="environment" hidden>
+      <span class="muted small" id="imageName">No image selected</span><button class="btn primary" id="send">Send ↗</button>
+     </div><img id="imagePreview" class="thumb" alt="Selected image preview" hidden>
+     <div class="muted small" style="margin-top:6px">Image is sent to your selected AI provider only when you press Send.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="page" id="convert"><div class="panel"><div class="head"><b>AI Code Converter</b><span class="pill">Uses your AI API key</span></div><div class="body">
+ <div class="row"><select id="from"><option>Python</option><option>C</option><option>C++</option><option>Java</option><option>JavaScript</option></select> → <select id="to"><option>Java</option><option>Python</option><option>C</option><option>C++</option><option>JavaScript</option></select></div>
+ <div class="label">Source code</div><textarea id="source" style="min-height:170px">print("Hello, UNICODE!")</textarea><button class="btn primary" id="convert" style="margin:10px 0">Convert code</button>
+ <div class="label">Converted code</div><textarea id="converted" style="min-height:170px" readonly placeholder="Converted code will appear here."></textarea><div id="convertStatus" class="muted small"></div>
+ </div></div></section>
+<section class="page" id="learn"><div class="cards"><div class="tile">⌘ <b>Programming basics</b><p>Variables, conditions, loops and functions.</p></div><div class="tile">⌘ <b>Language paths</b><p>C, C++, Java, Python and JavaScript.</p></div><div class="tile">♧ <b>Practice challenges</b><p>Build your skills with guided practice.</p></div></div><p class="note">Learning cards are starter content. Add course content and progress tracking through future backend updates.</p></section>
+<section class="page" id="projects"><div class="panel"><div class="head"><b>My Projects</b><button class="btn" id="refresh">Refresh</button></div><div class="body"><div id="projectlist" class="muted">No saved projects yet.</div><p class="muted small">Saved code is local to this browser and device.</p></div></div></section>
+<section class="page" id="settings"><div class="panel"><div class="head"><b>UNICODE Settings</b><span class="pill">Private configuration</span></div><div class="body">
+ <p class="muted">Enter your Google AI Studio (Gemini) API key. Use the official Google Gemini API endpoint below, not a Render or website URL. Settings are saved separately on each phone or laptop, so enter your key on every device. Do not publish this file with your key saved.</p>
+ <div class="settings-grid">
+  <div><label for="apiKey">Google Gemini API Key</label><input id="apiKey" type="password" autocomplete="off" placeholder="Paste your API key"></div>
+  <div><label for="apiBase">Gemini API Endpoint</label><input id="apiBase" placeholder="https://generativelanguage.googleapis.com/v1beta"></div>
+  <div><label for="modelName">Gemini Model</label><input id="modelName" placeholder="gemini-3.5-flash-lite"></div>
+  <div><label for="userName">Display name (optional)</label><input id="userName" placeholder="Your name"></div>
+ </div>
+ <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn primary" id="saveSettings">Save settings</button><button class="btn" id="testBackend">Test AI</button><span id="backendStatus" class="muted small">Not tested</span></div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+ <b>Chat and memory controls</b><p class="muted small">Conversation history is stored locally in this browser. Delete individual chats from the history list or clear all local chats below. This is not cloud sync.</p>
+ <div class="row" style="justify-content:flex-start"><button class="btn danger" id="clearChats">Delete all local chats</button><label class="btn"><input type="checkbox" id="temporaryChat" style="width:auto;vertical-align:middle"> Temporary chat (don't save)</label></div>
+ </div></div></section>
+<section class="page" id="about"><div class="panel body"><h2>About UNICODE</h2><p>A programming workspace combining a multi-language editor, AI assistant, code converter, learning tools and personal projects.</p><p class="muted">This HTML file provides the browser interface, local chat persistence, image selection/camera capture, and code execution integration. AI replies, image understanding and code conversion use the API key configured in Settings. The key is stored locally in this browser; use a secure backend before publishing this site publicly.</p></div></section>
+</main></div>
+<div class="foot">UNICODE · One platform for your programming journey</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const samples={c:'#include <stdio.h>\nint main(void) {\n    printf("Hello, UNICODE!\\n");\n    return 0;\n}',cpp:'#include <iostream>\nusing namespace std;\nint main() { cout << "Hello, UNICODE!" << endl; return 0; }',java:'public class Main { public static void main(String[] args) { System.out.println("Hello, UNICODE!"); } }',python:'print("Hello, UNICODE!")',javascript:'console.log("Hello, UNICODE!");',csharp:'using System; class Program { static void Main() { Console.WriteLine("Hello, UNICODE!"); } }',go:'package main\nimport "fmt"\nfunc main() { fmt.Println("Hello, UNICODE!") }',rust:'fn main() { println!("Hello, UNICODE!"); }',php:'<?php echo "Hello, UNICODE!\\n"; ?>',ruby:'puts "Hello, UNICODE!"'};
+const cfg={c:[50,'main.c'],cpp:[54,'main.cpp'],java:[62,'Main.java'],python:[71,'main.py'],javascript:[63,'main.js'],csharp:[51,'Program.cs'],go:[60,'main.go'],rust:[73,'main.rs'],php:[68,'main.php'],ruby:[72,'main.rb']};
+let current='c',busy=false,selectedImage=null,activeChatId=null,chats=[];
+function status(s,k=''){$('status').textContent=s;$('status').className='status '+k}
+function lines(){let n=$('code').value.split('\n').length;$('lines').textContent=n+' line'+(n===1?'':'s')}
+function lang(){current=$('lang').value;$('filename').textContent=cfg[current][1];$('code').value=samples[current];$('stdin').value='';lines();$('output').textContent='Ready to run '+current+'.';status('Ready')}
+function navigate(page){document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page))}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+$('lang').onchange=lang;$('code').oninput=lines;
+$('theme').onclick=()=>{let t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('unicode-theme',t)};
+if(localStorage.getItem('unicode-theme'))document.documentElement.dataset.theme=localStorage.getItem('unicode-theme');
+$('save').onclick=()=>{localStorage.setItem('unicode-'+current,JSON.stringify({code:$('code').value,stdin:$('stdin').value}));status('Saved on this device','good');projects()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);status('Copied','good')}catch(e){$('code').select();status('Select and copy manually')}};
+$('export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([$('code').value],{type:'text/plain'}));a.href=u;a.download=cfg[current][1];a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+async function run(){
+ if(busy)return;
+ busy=true;$('run').disabled=true;$('run').textContent='Running…';
+ $('output').textContent='Submitting program to compiler…';status('Executing');
+ $('metrics').textContent='';
+ try{
+   const endpoint='https://ce.judge0.com';
+   const submit=await fetch(endpoint+'/submissions?base64_encoded=false&wait=false',{
+     method:'POST',
+     headers:{'Content-Type':'application/json','Accept':'application/json'},
+     body:JSON.stringify({
+       source_code:$('code').value,
+       language_id:cfg[current][0],
+       stdin:$('stdin').value,
+       cpu_time_limit:2,
+       wall_time_limit:5,
+       memory_limit:128000
+     })
+   });
+   if(!submit.ok){
+     const detail=await submit.text().catch(()=> '');
+     throw Error('Compiler submission failed (HTTP '+submit.status+'). '+detail.slice(0,300));
+   }
+   const job=await submit.json();
+   if(!job.token)throw Error('Compiler did not return an execution token.');
+   let result=null, lastPollError='';
+   for(let i=0;i<30;i++){
+     await new Promise(resolve=>setTimeout(resolve,1000));
+     let poll;
+     try{
+       poll=await fetch(endpoint+'/submissions/'+encodeURIComponent(job.token)+'?base64_encoded=false',{
+         method:'GET',headers:{'Accept':'application/json'},cache:'no-store'
+       });
+     }catch(networkError){
+       lastPollError='Network/CORS error while checking the result: '+networkError.message;
+       if(i<29)continue;
+       throw Error(lastPollError);
+     }
+     if(!poll.ok){
+       const detail=await poll.text().catch(()=> '');
+       lastPollError='Result check failed (HTTP '+poll.status+'). '+detail.slice(0,250);
+       // Public Judge0 instances can briefly rate-limit polling. Retry transient responses.
+       if([408,425,429,500,502,503,504].includes(poll.status) && i<29){
+         await new Promise(resolve=>setTimeout(resolve,Math.min(5000,1000*(1+Math.floor(i/3)))));
+         continue;
+       }
+       throw Error(lastPollError);
+     }
+     result=await poll.json();
+     if(result.status && result.status.id>2)break;
+   }
+   if(!result?.status || result.status.id<=2){
+     throw Error('Execution is still processing or timed out. Please run again.');
+   }
+   const output=[result.stdout,result.compile_output,result.stderr,result.message].filter(Boolean).join('\n');
+   $('output').textContent=output || 'Finished: '+result.status.description+'. No output.';
+   status(result.status.description,result.status.id===3?'good':'bad');
+   $('metrics').textContent=[
+     result.time?'Time: '+result.time+' s':'',
+     result.memory?'Memory: '+result.memory+' KB':''
+   ].filter(Boolean).join(' · ');
+ }catch(error){
+   $('output').textContent='Execution failed: '+error.message+
+     '\n\nThis is a compiler-service/network response, not necessarily an error in your program. Please try again shortly. If it continues, the public Judge0 service may be rate-limiting requests.';
+   status('Execution service error','bad');
+ }finally{
+   busy=false;$('run').disabled=false;$('run').textContent='▶ Run code';
+ }
+}
+$('run').onclick=run;
+
+function loadSettings(){
+ let s=JSON.parse(localStorage.getItem('unicode-settings')||'{}');
+ $('apiKey').value=s.apiKey||'';
+ const retiredGemini=(s.modelName||'')==='gemini-2.5-flash' || (s.modelName||'')==='gemini-2.5-flash-lite';
+ // This standalone browser build calls Google's Gemini Developer API directly.
+ $('apiBase').value='https://generativelanguage.googleapis.com/v1beta';
+ $('modelName').value=retiredGemini?'gemini-3.5-flash-lite':(s.modelName||'gemini-3.5-flash-lite');
+
+ $('userName').value=s.userName||'';
+ updateAiState();
+}
+function settings(){return JSON.parse(localStorage.getItem('unicode-settings')||'{}')}
+function base(){return (settings().apiBase||'https://api.openai.com/v1').replace(/\/+$/,'')}
+function updateAiState(){$('aiState').textContent=settings().apiKey?'AI key saved':'API key not configured'}
+function saveAiSettings(){
+ const s={apiKey:$('apiKey').value.trim(),apiBase:'https://generativelanguage.googleapis.com/v1beta',modelName:$('modelName').value.trim()||'gemini-3.5-flash-lite',userName:$('userName').value.trim()};
+ $('apiBase').value=s.apiBase;
+ localStorage.setItem('unicode-settings',JSON.stringify(s));
+ $('backendStatus').textContent='Settings saved on this device';
+ $('backendStatus').className='good small'; updateAiState();
+}
+$('saveSettings').onclick=saveAiSettings;
+async function aiRequest(messages, imageData=null){
+ const s=settings();
+ if(!s.apiKey) throw Error('Add your Google AI Studio API key in Settings first.');
+ const endpoint=(s.apiBase||'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/,'');
+ const model=s.modelName||'gemini-3.5-flash-lite';
+ const contents=messages.map((m,i)=>{
+   const role=m.role==='assistant'?'model':'user';
+   const parts=[{text:String(m.content||'')}];
+   if(i===messages.length-1 && imageData){
+     const match=imageData.match(/^data:([^;]+);base64,(.+)$/);
+     if(!match) throw Error('The selected image format could not be read.');
+     parts.push({inlineData:{mimeType:match[1],data:match[2]}});
+   }
+   return {role,parts};
+ });
+ if(imageData && (!contents.length || contents[contents.length-1].role!=='user')){
+   const match=imageData.match(/^data:([^;]+);base64,(.+)$/);
+   if(!match) throw Error('The selected image format could not be read.');
+   contents.push({role:'user',parts:[{text:'Please analyze this image.'},{inlineData:{mimeType:match[1],data:match[2]}}]});
+ }
+ const url=endpoint+'/models/'+encodeURIComponent(model)+':generateContent';
+ let response, data={}, lastError='';
+ // Retry only temporary overload/rate-limit/network server errors; never retry invalid keys or bad requests.
+ for(let attempt=0;attempt<3;attempt++){
+   try{
+     response=await fetch(url,{
+       method:'POST',
+       headers:{'Content-Type':'application/json','x-goog-api-key':s.apiKey},
+       body:JSON.stringify({contents})
+     });
+     data=await response.json().catch(()=>({}));
+     if(response.ok) break;
+     lastError=data.error?.message||('Gemini API request failed (HTTP '+response.status+').');
+     const retryable=[408,429,500,502,503,504].includes(response.status);
+     if(!retryable || attempt===2){
+       if(response.status===429) throw Error('Gemini rate limit or quota reached (HTTP 429). Wait a little and check your Google AI Studio project limits and usage. Details: '+lastError);
+       if(response.status===503 || response.status===500 || response.status===502 || response.status===504) throw Error('Gemini is temporarily busy (HTTP '+response.status+'). UNICODE retried automatically. Please wait briefly and try again. Details: '+lastError);
+       throw Error(lastError);
+     }
+   }catch(err){
+     if(err.message && (err.message.includes('Gemini rate limit') || err.message.includes('Gemini is temporarily busy') || (!response && attempt<2))){
+       if(attempt===2) throw err;
+     }else if(err.message && !err.message.includes('Failed to fetch') && !err.message.includes('NetworkError')){
+       throw err;
+     }else if(attempt===2){
+       throw Error('Could not reach Gemini. Check your internet connection and try again. '+err.message);
+     }
+   }
+   const delay=1000*Math.pow(2,attempt)+Math.floor(Math.random()*500);
+   await new Promise(resolve=>setTimeout(resolve,delay));
+ }
+ if(!response || !response.ok) throw Error(lastError||'Gemini request failed after retries.');
+ const answer=(data.candidates||[]).flatMap(c=>c.content?.parts||[]).map(p=>p.text||'').filter(Boolean).join('\n').trim();
+ if(!answer) throw Error(data.promptFeedback?.blockReason?'Gemini blocked this prompt: '+data.promptFeedback.blockReason:'Gemini returned no text. Try a different prompt or model.');
+ return answer;
+}
+$('testBackend').onclick=async()=>{
+ saveAiSettings(); $('backendStatus').textContent='Testing…';
+ try{let answer=await aiRequest([{role:'user',content:'Reply with exactly: UNICODE AI connected.'}]);$('backendStatus').textContent='Connected ✓ '+answer.slice(0,80);$('backendStatus').className='good small'}
+ catch(e){$('backendStatus').textContent='Connection failed: '+e.message;$('backendStatus').className='bad small'}
+};
+function makeId(){return 'chat-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)}
+function persist(){if(!$('temporaryChat').checked)localStorage.setItem('unicode-chats',JSON.stringify(chats))}
+function currentChat(){let c=chats.find(x=>x.id===activeChatId);if(!c){c={id:makeId(),title:'New conversation',messages:[],updated:Date.now()};activeChatId=c.id;chats.unshift(c)}return c}
+function renderHistory(){let el=$('historyList');el.innerHTML='';chats.slice().sort((a,b)=>b.updated-a.updated).forEach(c=>{let wrap=document.createElement('div'),b=document.createElement('button'),del=document.createElement('button');b.textContent=c.title||'Conversation';b.onclick=()=>openChat(c.id);del.textContent='Delete';del.className='small danger';del.onclick=()=>{chats=chats.filter(x=>x.id!==c.id);if(activeChatId===c.id){activeChatId=null;$('messages').innerHTML='';assistantBubble('Start a new conversation.')}persist();renderHistory()};wrap.append(b,del);el.append(wrap)})}
+function renderAssistantText(container, text){
+ container.innerHTML='';
+ const source=String(text||'');
+ const chunks=source.split(/```([^\n`]*)\n([\s\S]*?)```/g);
+ for(let i=0;i<chunks.length;){
+   const plain=chunks[i++]||'';
+   if(plain){
+     const block=document.createElement('div');block.className='md-text';
+     // Lightweight safe Markdown: bold and inline code; all content remains text, never HTML.
+     const lines=plain.split('\n');
+     lines.forEach((line,index)=>{
+       const p=document.createElement('div');
+       const re=/(\*\*[^*]+\*\*|`[^`]+`)/g;let last=0,m;
+       while((m=re.exec(line))){
+         p.appendChild(document.createTextNode(line.slice(last,m.index)));
+         const el=document.createElement(m[0].startsWith('**')?'strong':'code');
+         if(el.tagName==='CODE')el.className='inline-code';
+         el.textContent=m[0].startsWith('**')?m[0].slice(2,-2):m[0].slice(1,-1);
+         p.appendChild(el);last=re.lastIndex;
+       }
+       p.appendChild(document.createTextNode(line.slice(last)));
+       block.appendChild(p);
+     });
+     container.appendChild(block);
+   }
+   if(i<chunks.length){
+     const language=chunks[i++]||'';
+     const codeText=chunks[i++]||'';
+     const wrap=document.createElement('div');wrap.className='md-code-wrap';
+     const head=document.createElement('div');head.className='md-code-head';
+     const lang=document.createElement('span');lang.textContent=language.trim()||'Code';
+     const copy=document.createElement('button');copy.type='button';copy.className='md-copy';copy.textContent='Copy code';
+     const pre=document.createElement('pre');const code=document.createElement('code');
+     code.textContent=codeText.replace(/\n$/,'');pre.appendChild(code);
+     copy.addEventListener('click',async()=>{
+       const value=code.textContent;
+       try{await navigator.clipboard.writeText(value);copy.textContent='Copied!'}
+       catch(e){
+         const ta=document.createElement('textarea');ta.value=value;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+         try{document.execCommand('copy');copy.textContent='Copied!'}catch(err){copy.textContent='Select code to copy'}
+         ta.remove();
+       }
+       setTimeout(()=>copy.textContent='Copy code',1600);
+     });
+     head.append(lang,copy);wrap.append(head,pre);container.appendChild(wrap);
+   }
+ }
+}
+function addBubble(text,who='assistant',imageData=null){
+ let d=document.createElement('div');d.className='bubble '+who;
+ if(who==='assistant')renderAssistantText(d,text);else d.textContent=text;
+ if(imageData){let im=document.createElement('img');im.src=imageData;im.alt='Attached image';d.appendChild(im)}
+ $('messages').appendChild(d);$('messages').scrollTop=$('messages').scrollHeight;return d
+}
+function assistantBubble(t){addBubble(t,'assistant')}
+function openChat(id){let c=chats.find(x=>x.id===id);if(!c)return;activeChatId=id;$('messages').innerHTML='';c.messages.forEach(m=>addBubble(m.text,m.role,m.image||null));renderHistory()}
+function newChat(){activeChatId=null;$('messages').innerHTML='';assistantBubble('New conversation. Ask your question in Telugu or English.');}
+function fileToData(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+async function chooseImage(file){selectedImage=file||null;$('imageName').textContent=file?file.name:'No image selected';if(file){let data=await fileToData(file);$('imagePreview').src=data;$('imagePreview').hidden=false}else{$('imagePreview').hidden=true;$('imagePreview').removeAttribute('src')}}
+$('image').onchange=()=>chooseImage($('image').files[0]);$('camera').onchange=()=>chooseImage($('camera').files[0]);
+
+async function send(){
+ let q=$('prompt').value.trim(),f=selectedImage;
+ if(!q&&!f)return;
+ let c=currentChat(), imageData=f?await fileToData(f):null;
+ let label=q||(f?'Please analyze this image.':'');
+ c.messages.push({role:'user',text:label,image:imageData});
+ if(c.messages.length===1)c.title=label.slice(0,42)||'Image question';
+ c.updated=Date.now(); addBubble(label,'user',imageData);
+ $('prompt').value='';$('image').value='';$('camera').value='';selectedImage=null;
+ $('imageName').textContent='No image selected';$('imagePreview').hidden=true;
+ persist();renderHistory();
+ let waiting=addBubble('UNICODE AI is thinking…','assistant');$('send').disabled=true;
+ try{
+   const history=c.messages.slice(-17,-1).map(m=>({role:m.role==='assistant'?'assistant':'user',content:m.text}));
+   const answer=await aiRequest([...history,{role:'user',content:label}],imageData);
+   renderAssistantText(waiting,answer);c.messages.push({role:'assistant',text:answer});c.updated=Date.now();persist();renderHistory();
+ }catch(e){waiting.textContent='AI request failed: '+e.message+'\nOpen Settings and verify your API key, endpoint and model.'}
+ finally{$('send').disabled=false}
+}
+$('send').onclick=send;$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+$('newchat').onclick=newChat;
+$('clearChats').onclick=()=>{if(confirm('Delete all locally saved UNICODE conversations from this browser?')){chats=[];activeChatId=null;localStorage.removeItem('unicode-chats');$('messages').innerHTML='';assistantBubble('All local chats were deleted.');renderHistory()}};
+
+$('convert').onclick=async()=>{
+ let btn=$('convert');
+ if(!$('source').value.trim()){$('convertStatus').textContent='Enter source code first.';return}
+ btn.disabled=true;$('convertStatus').textContent='Converting with UNICODE AI…';
+ try{
+   const prompt='Convert the following '+$('from').value+' code into '+$('to').value+'. Preserve the program behavior. Return only the converted source code, without Markdown fences or explanations.\n\n'+$('source').value;
+   const answer=await aiRequest([{role:'user',content:prompt}]);
+   $('converted').value=answer.replace(/^```[a-zA-Z0-9+#.-]*\s*/,'').replace(/\s*```$/,'').trim();
+   $('convertStatus').textContent='Conversion complete. Review and test the result.';
+ }catch(e){$('convertStatus').textContent='Conversion failed: '+e.message}
+ finally{btn.disabled=false}
+};
+function projects(){let a=[];for(let k in cfg){if(localStorage.getItem('unicode-'+k))a.push(k.toUpperCase()+' · '+cfg[k][1])}$('projectlist').textContent=a.length?a.join('\n'):'No saved projects yet.'}
+$('refresh').onclick=projects;
+lang();projects();loadSettings();chats=JSON.parse(localStorage.getItem('unicode-chats')||'[]');renderHistory();
+if(chats.length)openChat(chats[0].id);
+</script>
+</body>
+</html>
